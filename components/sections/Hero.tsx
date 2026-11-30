@@ -27,35 +27,86 @@ interface HeroProps {
   role: string;
   description: string;
   availability?: string;
+  /** Shorter wording for the small chip on phones; falls back to `availability`. */
+  availabilityShort?: string;
 }
 
-export function Hero({ name, role, description, availability }: HeroProps) {
+// On phones the hero is a grid of tiles; from `md` up it is the original two-column layout. It is one
+// set of markup: the wrappers with `md:contents` disappear on desktop so their children can be placed
+// straight into the desktop grid, and the `max-md:` classes only style the phone tiles.
+const TILE = 'max-md:rounded-3xl max-md:border max-md:border-ink/10 max-md:bg-white max-md:p-4 dark:max-md:border-snow/10 dark:max-md:bg-white/[0.03]';
+
+export function Hero({ name, role, description, availability, availabilityShort }: HeroProps) {
   return (
-    <section id="about" className="mx-auto max-w-4xl px-6 pb-16 pt-12 md:pt-20">
-      <div className="grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-12">
-        <RevealOnScroll>
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-accent-text dark:text-accent">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-text dark:bg-accent" />
-            {role}
-          </p>
-          <h1 className="mt-3 bg-gradient-to-r from-ink to-accent-text bg-clip-text text-4xl font-bold leading-tight tracking-tight text-transparent sm:text-6xl dark:from-snow dark:to-accent">
-            {name}
-          </h1>
+    <section id="about" className="mx-auto max-w-4xl px-4 pb-10 pt-5 md:px-6 md:pb-16 md:pt-20">
+      <RevealOnScroll>
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_auto] md:grid-rows-[1fr_auto_auto_auto_auto_1fr] md:gap-x-12 md:gap-y-0">
+          {/* Identity tile: portrait, then the role, name and availability. */}
           <div
-            aria-hidden="true"
-            className="mt-5 h-1 w-16 rounded-full bg-gradient-to-r from-accent-text to-accent dark:from-accent dark:to-accent-text"
-          />
-          <p className="mt-5 max-w-xl text-pretty text-lg leading-relaxed opacity-80">{description}</p>
-          {availability && (
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-accent-text/30 bg-accent-text/5 px-4 py-1.5 text-sm font-medium text-accent-text dark:border-accent/30 dark:bg-accent/5 dark:text-accent">
-              <span aria-hidden="true" className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-text/60 dark:bg-accent/60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-text dark:bg-accent" />
-              </span>
-              {availability}
+            className={`${TILE} flex items-center gap-4 max-md:col-span-2 max-md:bg-gradient-to-br max-md:from-accent-text/10 max-md:to-transparent dark:max-md:from-accent/10 md:contents`}
+          >
+            <figure className="relative aspect-[3/4] w-[88px] shrink-0 overflow-hidden rounded-2xl border border-ink/10 bg-gradient-to-br from-accent-text/25 via-accent/10 to-transparent md:col-start-2 md:row-span-6 md:row-start-1 md:w-64 md:self-center md:rounded-3xl dark:border-snow/10 dark:from-accent/25">
+              <Image
+                src={about.photo}
+                alt={about.photoAlt}
+                fill
+                priority
+                sizes="(max-width: 767px) 88px, 256px"
+                className="object-cover object-top mix-blend-multiply dark:mix-blend-normal dark:brightness-[.82]"
+              />
+            </figure>
+
+            <div className="flex min-w-0 flex-col md:contents">
+              <div className="md:col-start-1 md:row-start-2">
+                <p className="flex items-center gap-2 text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-accent-text md:text-xs dark:text-accent">
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent-text dark:bg-accent" />
+                  {role}
+                </p>
+                <h1 className="mt-1.5 bg-gradient-to-r from-ink to-accent-text bg-clip-text text-[1.75rem] font-bold leading-tight tracking-tight text-transparent sm:text-4xl md:mt-3 md:text-6xl dark:from-snow dark:to-accent">
+                  {name}
+                </h1>
+                <div
+                  aria-hidden="true"
+                  className="mt-5 hidden h-1 w-16 rounded-full bg-gradient-to-r from-accent-text to-accent md:block dark:from-accent dark:to-accent-text"
+                />
+              </div>
+              {availability && (
+                <div className="mt-2 md:col-start-1 md:row-start-4 md:mt-5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-accent-text/30 bg-accent-text/5 px-3 py-1 text-xs font-medium text-accent-text md:px-4 md:py-1.5 md:text-sm dark:border-accent/30 dark:bg-accent/5 dark:text-accent">
+                    <span aria-hidden="true" className="relative flex h-2 w-2 shrink-0">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-text/60 dark:bg-accent/60" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-text dark:bg-accent" />
+                    </span>
+                    {availabilityShort ? (
+                      <>
+                        <span className="md:hidden">{availabilityShort}</span>
+                        <span className="hidden md:inline">{availability}</span>
+                      </>
+                    ) : (
+                      availability
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
-          )}
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-sm">
+          </div>
+
+          <p
+            className={`${TILE} text-pretty leading-relaxed opacity-90 max-md:col-span-2 max-md:text-base md:col-start-1 md:row-start-3 md:mt-5 md:max-w-xl md:text-lg md:opacity-80`}
+          >
+            {description}
+          </p>
+
+          {about.heroStats.map((stat) => (
+            <div key={stat.value} className={`${TILE} md:hidden`}>
+              <p className="text-2xl font-bold leading-none text-accent-text dark:text-accent">{stat.value}</p>
+              <p className="mt-1.5 text-xs leading-snug opacity-70">{stat.label}</p>
+            </div>
+          ))}
+
+          <div
+            className={`${TILE} flex flex-wrap items-center gap-3 text-sm max-md:col-span-2 max-md:p-3 md:col-start-1 md:row-start-5 md:mt-8 md:gap-4`}
+          >
             <a
               href="#projects"
               className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
@@ -84,22 +135,8 @@ export function Hero({ name, role, description, availability }: HeroProps) {
               <GitHubIcon />
             </a>
           </div>
-        </RevealOnScroll>
-        <div className="max-md:order-first">
-          <RevealOnScroll delay={0.1}>
-            <figure className="relative aspect-[3/4] w-36 overflow-hidden rounded-3xl border border-ink/10 bg-gradient-to-br from-accent-text/25 via-accent/10 to-transparent sm:w-44 md:w-64 dark:border-snow/10 dark:from-accent/25">
-              <Image
-                src={about.photo}
-                alt={about.photoAlt}
-                fill
-                priority
-                sizes="(max-width: 640px) 144px, (max-width: 768px) 176px, 256px"
-                className="object-cover object-top mix-blend-multiply dark:mix-blend-normal dark:brightness-[.82]"
-              />
-            </figure>
-          </RevealOnScroll>
         </div>
-      </div>
+      </RevealOnScroll>
     </section>
   );
 }
