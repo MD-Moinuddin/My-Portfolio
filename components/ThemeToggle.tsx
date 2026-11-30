@@ -1,5 +1,6 @@
 'use client';
 
+import { NavIcon } from '@/components/layout/NavIcon';
 import { useTheme } from './ThemeProvider';
 
 export function ThemeToggle() {
@@ -9,9 +10,9 @@ export function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="rounded-full border border-ink/30 px-3 py-1 text-xs transition-colors dark:border-snow/30"
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-ink/15 transition-colors hover:bg-ink/5 dark:border-snow/15 dark:hover:bg-snow/10"
     >
-      {theme === 'dark' ? 'Light' : 'Dark'}
+      <NavIcon name={theme === 'dark' ? 'sun' : 'moon'} className="h-[18px] w-[18px]" />
     </button>
   );
 }

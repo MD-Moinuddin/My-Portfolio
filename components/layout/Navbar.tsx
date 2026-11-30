@@ -2,111 +2,207 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
-import { ThemeToggle } from '@/components/ThemeToggle';
-import { useActiveSection } from './useActiveSection';
+import { useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
+import { ThemeToggle } from '@/components/ThemeToggle';
+import { DOCK_LINKS, MORE_LINKS, NAV_LINKS, SECTION_IDS, getActiveHref } from './nav-config';
+import { NavIcon } from './NavIcon';
+import { useActiveSection } from './useActiveSection';
+import { useScrolled } from './useScrolled';
 
-// Root-relative hrefs so the section anchors also work from /projects and /projects/[slug].
-const NAV_LINKS = [
-  { href: '/#experience', label: 'Experience' },
-  { href: '/#education', label: 'Education' },
-  { href: '/#skills', label: 'Skills' },
-  { href: '/#projects', label: 'Projects' },
-  { href: '/#thesis', label: 'Thesis' },
-  { href: '/#contact', label: 'Contact' },
-];
+// Frosted-glass surface shared by the floating pieces of the navigation.
+const GLASS =
+  'border border-ink/10 bg-paper/75 shadow-lg shadow-ink/5 backdrop-blur-md dark:border-snow/10 dark:bg-canvas/70 dark:shadow-black/40';
 
-const LINK_BASE =
-  'relative py-1 transition-opacity after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:bg-accent-text after:transition-transform after:duration-200 dark:after:bg-accent';
-const LINK_IDLE = 'opacity-70 after:scale-x-0 hover:opacity-100 hover:after:scale-x-100';
-const LINK_ACTIVE = 'font-medium opacity-100 after:scale-x-100';
+// The dock sits over body text, so it is more opaque than the desktop capsule.
+const DOCK_GLASS =
+  'border border-ink/10 bg-paper/90 shadow-lg shadow-ink/10 backdrop-blur-md dark:border-snow/10 dark:bg-canvas/90 dark:shadow-black/50';
 
-// Every homepage section in page order, including ones without a nav link (About, Recommendations).
-// While one of those is on screen, nothing in the nav is highlighted.
-const SECTION_IDS = [
-  'about',
-  'about-me',
-  'now',
-  'experience',
-  'education',
-  'skills',
-  'projects',
-  'thesis',
-  'recommendations',
-  'contact',
-] as const;
-const NAV_SECTION_IDS: ReadonlySet<string> = new Set(NAV_LINKS.map((link) => link.href.replace('/#', '')));
+const PILL_LINK = 'rounded-full px-3.5 py-1.5 text-sm transition-colors';
+const PILL_IDLE = 'text-ink/70 hover:bg-ink/5 hover:text-ink dark:text-snow/70 dark:hover:bg-snow/10 dark:hover:text-snow';
+const PILL_ACTIVE = 'bg-accent-text/10 font-medium text-accent-text dark:bg-accent/15 dark:text-accent';
 
-// Which nav link to highlight: the section being read on the homepage, or the matching link when
-// on a page that belongs to one (/projects, /projects/[slug], /thesis).
-function getActiveHref(pathname: string, sectionId: string | null): string | null {
-  if (pathname === '/') return sectionId && NAV_SECTION_IDS.has(sectionId) ? `/#${sectionId}` : null;
-  if (pathname.startsWith('/projects')) return '/#projects';
-  if (pathname === '/thesis') return '/#thesis';
-  return null;
+const DOCK_ITEM = 'flex w-full flex-col items-center gap-0.5 rounded-2xl px-1 py-2 text-[0.68rem] transition-colors';
+const DOCK_IDLE = 'text-ink/70 dark:text-snow/70';
+const DOCK_ACTIVE = 'bg-accent-text/10 font-semibold text-accent-text dark:bg-accent/15 dark:text-accent';
+
+const NEW_TAB = <span className="sr-only"> (opens in a new tab)</span>;
+
+function ResumeButton({ className }: { className: string }) {
+  return (
+    <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className={className}>
+      Resume
+      {NEW_TAB}
+    </a>
+  );
 }
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname() ?? '/';
   const sectionId = useActiveSection(SECTION_IDS);
+  const scrolled = useScrolled();
   const activeHref = getActiveHref(pathname, sectionId);
 
-  return (
-    <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur dark:border-snow/10 dark:bg-canvas/90">
-      <nav aria-label="Primary" className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4 text-sm">
-        <Link href="/" aria-label="Md Moinuddin, home" className="text-ink dark:text-snow">
-          <Logo />
-        </Link>
+  const moreRef = useRef<HTMLDialogElement>(null);
+  const [moreOpen, setMoreOpen] = useState(false);
 
-        <div className="flex items-center gap-3">
-          {/* Always rendered: collapsed to an absolutely-positioned disclosure panel below `sm`. */}
-          <ul
-            id="primary-nav-links"
-            className={`${
-              open ? 'flex' : 'hidden'
-            } absolute inset-x-0 top-full flex-col gap-4 border-b border-ink/10 bg-paper px-6 py-4 dark:border-snow/10 dark:bg-canvas sm:static sm:flex sm:flex-row sm:items-center sm:gap-4 sm:border-0 sm:bg-transparent sm:p-0 sm:dark:bg-transparent`}
+  function openMore() {
+    setMoreOpen(true);
+    document.body.style.overflow = 'hidden';
+    moreRef.current?.showModal();
+  }
+  function closeMore() {
+    moreRef.current?.close();
+  }
+  // Runs for every way of closing (a link, Esc, or a tap outside), so scrolling is always restored.
+  function handleMoreClosed() {
+    setMoreOpen(false);
+    document.body.style.overflow = '';
+  }
+
+  const onMoreSection = MORE_LINKS.some((link) => link.href === activeHref);
+  const homeActive = pathname === '/' && activeHref === null && !moreOpen;
+
+  return (
+    <>
+      {/* Desktop: logo on the left, links in a floating glass capsule, actions on the right. */}
+      <header className="pointer-events-none sticky top-0 z-50 hidden lg:block">
+        <div className="mx-auto grid max-w-6xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-6 py-3.5">
+          <div className="flex justify-start">
+            <Link
+              href="/"
+              aria-label="Md Moinuddin, home"
+              className={`pointer-events-auto rounded-full px-3.5 py-1.5 text-ink transition-all duration-200 dark:text-snow ${
+                scrolled ? GLASS : 'border border-transparent'
+              }`}
+            >
+              <Logo />
+            </Link>
+          </div>
+
+          <nav aria-label="Primary" className={`pointer-events-auto rounded-full p-1.5 ${GLASS}`}>
+            <ul className="flex items-center gap-0.5">
+              {NAV_LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    aria-current={link.href === activeHref ? 'location' : undefined}
+                    className={`block ${PILL_LINK} ${link.href === activeHref ? PILL_ACTIVE : PILL_IDLE}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div
+            className={`pointer-events-auto flex items-center gap-2 justify-self-end rounded-full p-1.5 transition-all duration-200 ${
+              scrolled ? GLASS : 'border border-transparent'
+            }`}
           >
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
+            <ThemeToggle />
+            <ResumeButton className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10" />
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile and tablet: a slim top bar, then the main sections in a floating bottom dock. */}
+      <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur dark:border-snow/10 dark:bg-canvas/80 lg:hidden">
+        <div className="flex items-center justify-between px-4 py-2.5">
+          <Link href="/" aria-label="Md Moinuddin, home" className="text-ink dark:text-snow">
+            <Logo />
+          </Link>
+          <ThemeToggle />
+        </div>
+      </header>
+
+      <nav
+        aria-label="Primary mobile"
+        className={`fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 rounded-3xl p-1.5 lg:hidden ${DOCK_GLASS}`}
+      >
+        <ul className="flex items-stretch">
+          <li className="flex-1">
+            <Link
+              href="/"
+              aria-current={homeActive ? 'location' : undefined}
+              className={`${DOCK_ITEM} ${homeActive ? DOCK_ACTIVE : DOCK_IDLE}`}
+            >
+              <NavIcon name="home" />
+              Home
+            </Link>
+          </li>
+          {DOCK_LINKS.map((link) => {
+            const active = link.href === activeHref && !moreOpen;
+            return (
+              <li key={link.href} className="flex-1">
                 <Link
                   href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={link.href === activeHref ? 'location' : undefined}
-                  className={`${LINK_BASE} ${link.href === activeHref ? LINK_ACTIVE : LINK_IDLE}`}
+                  aria-current={active ? 'location' : undefined}
+                  className={`${DOCK_ITEM} ${active ? DOCK_ACTIVE : DOCK_IDLE}`}
                 >
+                  <NavIcon name={link.icon} />
                   {link.label}
                 </Link>
               </li>
-            ))}
-            <li>
-              <a
-                href="/cv.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setOpen(false)}
-                className="inline-block rounded-full border border-accent-text px-3 py-1 text-xs transition-colors hover:bg-accent-text/10 dark:border-accent dark:hover:bg-accent/10"
-              >
-                Resume
-              </a>
-            </li>
-          </ul>
-
-          <ThemeToggle />
-
-          <button
-            type="button"
-            onClick={() => setOpen((previous) => !previous)}
-            aria-expanded={open}
-            aria-controls="primary-nav-links"
-            aria-label="Toggle navigation menu"
-            className="rounded-full border border-ink/30 px-3 py-1 text-xs sm:hidden dark:border-snow/30"
-          >
-            Menu
-          </button>
-        </div>
+            );
+          })}
+          <li className="flex-1">
+            <button
+              type="button"
+              onClick={openMore}
+              aria-haspopup="dialog"
+              aria-expanded={moreOpen}
+              className={`${DOCK_ITEM} ${moreOpen || onMoreSection ? DOCK_ACTIVE : DOCK_IDLE}`}
+            >
+              <NavIcon name="more" />
+              More
+            </button>
+          </li>
+        </ul>
       </nav>
-    </header>
+
+      <dialog
+        ref={moreRef}
+        aria-label="More sections"
+        onClose={handleMoreClosed}
+        onClick={(event) => {
+          // A tap on the dimmed backdrop lands on the <dialog> itself, not on its content.
+          if (event.target === event.currentTarget) closeMore();
+        }}
+        className="fixed inset-x-3 bottom-[calc(5.75rem+env(safe-area-inset-bottom))] top-auto m-0 w-auto max-w-none rounded-3xl border border-ink/10 bg-paper p-2 text-ink shadow-2xl backdrop:bg-black/50 dark:border-snow/10 dark:bg-canvas dark:text-snow lg:hidden"
+      >
+        <ul>
+          {MORE_LINKS.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={closeMore}
+                aria-current={link.href === activeHref ? 'location' : undefined}
+                className={`flex items-center gap-3 rounded-2xl px-4 py-3.5 text-base ${
+                  link.href === activeHref ? PILL_ACTIVE : ''
+                }`}
+              >
+                <NavIcon name={link.icon} />
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <a
+              href="/cv.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMore}
+              className="flex items-center gap-3 rounded-2xl px-4 py-3.5 text-base"
+            >
+              <NavIcon name="resume" />
+              Resume (PDF)
+              {NEW_TAB}
+            </a>
+          </li>
+        </ul>
+      </dialog>
+    </>
   );
 }

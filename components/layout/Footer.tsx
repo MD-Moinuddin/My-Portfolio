@@ -7,7 +7,7 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="border-t border-ink/10 py-10 text-center text-sm dark:border-snow/10">
+    <footer className="border-t border-ink/10 pb-28 pt-10 text-center text-sm lg:pb-10 dark:border-snow/10">
       <a href={`mailto:${site.email}`} className="underline">
         {site.email}
       </a>
