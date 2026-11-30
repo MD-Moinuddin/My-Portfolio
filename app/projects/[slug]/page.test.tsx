@@ -100,6 +100,15 @@ describe('ProjectPage', () => {
     expect(screen.queryByRole('heading', { name: 'Screenshots' })).toBeNull();
   });
 
+  it('describes the Portfolio logo cover with its own alt text, and others as screenshots', async () => {
+    const { unmount } = render(await ProjectPage({ params: Promise.resolve({ slug: 'portfolio' }) }));
+    expect(screen.getByRole('img', { name: /Md Moinuddin logo/ })).toHaveAttribute('src', '/images/projects/portfolio-logo.png');
+    expect(screen.queryByRole('img', { name: 'Portfolio screenshot' })).toBeNull();
+    unmount();
+    render(await ProjectPage({ params: Promise.resolve({ slug: 'emporia' }) }));
+    expect(screen.getByRole('img', { name: 'Emporia screenshot' })).toBeInTheDocument();
+  });
+
   it('offers only a next project on the first project', async () => {
     render(await ProjectPage({ params: Promise.resolve({ slug: projects[0].slug }) }));
     const pager = screen.getByRole('navigation', { name: 'More projects' });

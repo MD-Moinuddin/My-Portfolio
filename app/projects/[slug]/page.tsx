@@ -72,7 +72,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <div className="relative mt-8 aspect-video overflow-hidden rounded-lg">
         <Image
           src={project.coverImage}
-          alt={`${project.name} screenshot`}
+          alt={project.coverAlt ?? `${project.name} screenshot`}
           fill
           priority
           sizes="(max-width: 768px) 100vw, 672px"
