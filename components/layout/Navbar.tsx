@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { useActiveSection } from './useActiveSection';
+import { Logo } from '@/components/brand/Logo';
 
 // Root-relative hrefs so the section anchors also work from /projects and /projects/[slug].
 const NAV_LINKS = [
@@ -55,11 +56,8 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-ink/10 bg-paper/90 backdrop-blur dark:border-snow/10 dark:bg-canvas/90">
       <nav aria-label="Primary" className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-4 text-sm">
-        <Link
-          href="/"
-          className="bg-gradient-to-r from-ink to-accent-text bg-clip-text text-lg font-bold tracking-tight text-transparent dark:from-snow dark:to-accent"
-        >
-          MD.
+        <Link href="/" aria-label="Md Moinuddin, home" className="text-ink dark:text-snow">
+          <Logo />
         </Link>
 
         <div className="flex items-center gap-3">

@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { themeColors } from '@/lib/theme-colors';
+import { OgMark } from '@/lib/og-mark';
 import { site } from '@/lib/site';
 
 export const alt = site.title;
@@ -22,8 +23,10 @@ export default function OpengraphImage() {
           fontFamily: 'sans-serif',
         }}
       >
+        <OgMark width={96} />
         <div
           style={{
+            marginTop: 28,
             fontSize: 24,
             letterSpacing: 8,
             textTransform: 'uppercase',

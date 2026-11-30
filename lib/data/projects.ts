@@ -20,6 +20,8 @@ export interface Project {
   summary: string;
   stack: string[];
   coverImage: string;
+  /** Alt text for the cover on the project page; defaults to "<name> screenshot". */
+  coverAlt?: string;
   liveUrl?: string;
   githubUrl?: string;
   /** Text for the live-site button; defaults to "View live". */
@@ -103,7 +105,8 @@ export const projects: Project[] = [
     title: 'Personal Portfolio Website',
     summary: 'This portfolio: a fast, accessible, responsive site with light and dark themes, built with Next.js, React, TypeScript, and Tailwind CSS.',
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Vitest'],
-    coverImage: '/images/projects/portfolio.png',
+    coverImage: '/images/projects/portfolio-logo.png',
+    coverAlt: 'The Md Moinuddin logo: two offset Ms above the name in English and Bengali',
     liveUrl: 'https://md-moinuddin-portfolio.vercel.app/',
     githubUrl: 'https://github.com/MD-Moinuddin/My-Portfolio',
     caseStudy: {

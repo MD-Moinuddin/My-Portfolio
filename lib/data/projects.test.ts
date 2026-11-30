@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { projects, getProjectBySlug, getAdjacentProjects } from './projects';
 
@@ -22,6 +24,12 @@ describe('projects data', () => {
   it('points every coverImage at the migrated public/images/projects path', () => {
     projects.forEach((project) => {
       expect(project.coverImage.startsWith('/images/projects/')).toBe(true);
+    });
+  });
+
+  it('has a real image file behind every cover', () => {
+    projects.forEach((project) => {
+      expect(existsSync(join(process.cwd(), 'public', project.coverImage)), project.coverImage).toBe(true);
     });
   });
 

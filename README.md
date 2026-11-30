@@ -1,6 +1,6 @@
-# MD Moinuddin — Portfolio
+# Md Moinuddin — Portfolio
 
-Personal portfolio site for MD Moinuddin, a software engineer based in Bamberg, Germany.
+Personal portfolio site for Md Moinuddin, a software engineer based in Bamberg, Germany.
 Live at [md-moinuddin-portfolio.vercel.app](https://md-moinuddin-portfolio.vercel.app/).
 
 A single-page homepage with these sections, in order: Hero, About, Now, Experience, Education, Skills,
@@ -50,12 +50,13 @@ components/             Shared components, each with a colocated *.test.tsx
 components/sections/    Hero, About, Now, Experience, Education, Skills, ProjectsPreview, Thesis,
                         Recommendations, Contact
 components/layout/      Navbar, Footer, SkipLink
+components/brand/       Logo (the double-M mark and the name in Latin and Bengali script)
 lib/site.ts             Site-wide name, URL, email, location, languages, social links
 lib/data/               Content sources: about, now, experience, education, skills, projects,
                         recommendations
 lib/og.tsx              Builds the share-preview images
 lib/theme-colors.ts     Color tokens, kept in sync with the @theme block in app/globals.css
-public/                 cv.pdf, thesis.pdf, the portrait, and project and thesis images
+public/                 cv.pdf, thesis.pdf, the portrait, project and thesis images, and brand/ (logo SVGs)
 ```
 
 ## Content
@@ -92,6 +93,11 @@ updating the site is mostly a data edit:
   previews; refresh one with its Post Inspector.
 - **Accessibility:** skip link, semantic landmarks, keyboard-friendly tab lists, a contrast test
   for the color tokens (`lib/contrast.ts`), and reduced-motion support.
+- **Logo:** `components/brand/Logo.tsx` draws the navbar logo with live fonts (Sora and Anek Bangla, loaded
+  in the root layout). `public/brand/` has the same artwork with the text turned into outlines, in
+  light and dark: use those for the CV, email signatures, slides, and social profiles. The favicon is
+  `app/icon.svg` and the touch icon is `app/apple-icon.png` (a dark tile with heavier strokes, so it
+  stays readable at 16 px).
 - **404 page:** `app/not-found.tsx`, rendered inside the normal layout and marked `noindex`.
 
 ## Deployment

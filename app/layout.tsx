@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/next';
-import { Inter } from 'next/font/google';
+import { Anek_Bangla, Inter, Sora } from 'next/font/google';
 import './globals.css';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { Navbar } from '@/components/layout/Navbar';
@@ -10,6 +10,9 @@ import { PersonJsonLd } from '@/components/PersonJsonLd';
 import { site } from '@/lib/site';
 
 const sans = Inter({ subsets: ['latin'], variable: '--font-inter' });
+// Used only by the logo: Sora for the Latin name, Anek Bangla for the Bengali one.
+const logoLatin = Sora({ subsets: ['latin'], weight: '700', variable: '--font-sora' });
+const logoBengali = Anek_Bangla({ subsets: ['bengali'], weight: '600', variable: '--font-anek-bangla' });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -47,7 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className={`${sans.variable} font-sans`}>
+      <body className={`${sans.variable} ${logoLatin.variable} ${logoBengali.variable} font-sans`}>
         <noscript>
           <style>{noScriptRevealCss}</style>
         </noscript>

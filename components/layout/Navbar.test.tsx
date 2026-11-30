@@ -51,7 +51,7 @@ describe('Navbar', () => {
   it('keeps the logo and theme toggle outside the collapsible link list', () => {
     renderNavbar();
     const list = document.getElementById('primary-nav-links')!;
-    expect(list).not.toContainElement(screen.getByRole('link', { name: 'MD.' }));
+    expect(list).not.toContainElement(screen.getByRole('link', { name: 'Md Moinuddin, home' }));
     expect(list).not.toContainElement(screen.getByRole('button', { name: /mode$/ }));
   });
 

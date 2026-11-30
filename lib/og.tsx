@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { themeColors } from '@/lib/theme-colors';
+import { OgMark } from '@/lib/og-mark';
 import { site } from '@/lib/site';
 
 export const ogSize = { width: 1200, height: 630 };
@@ -88,7 +89,10 @@ export function renderOgImage(copy: OgCopy) {
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', height: 6, width: 180, backgroundColor: themeColors.accent }} />
-          <div style={{ fontSize: 28, opacity: 0.8 }}>{site.name}</div>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <OgMark width={56} />
+            <div style={{ marginLeft: 16, fontSize: 28, opacity: 0.85 }}>{site.name}</div>
+          </div>
         </div>
       </div>
     ),
