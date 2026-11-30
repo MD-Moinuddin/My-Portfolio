@@ -1,6 +1,6 @@
 export const site = {
-  name: 'MD Moinuddin',
-  title: 'MD Moinuddin - Software Engineer',
+  name: 'Md Moinuddin',
+  title: 'Md Moinuddin - Software Engineer',
   description:
     'Software engineer with 4+ years of hands-on industry experience and an M.Sc. in International Software System Science from Otto-Friedrich-Universität Bamberg - currently seeking Software Engineering or Web Development opportunities.',
   tagline:

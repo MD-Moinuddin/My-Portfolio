@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <rect width="32" height="32" rx="6" fill="#111111"/>
-  <text x="16" y="21" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#59968F" text-anchor="middle">M</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><rect width="64" height="64" rx="14" fill="#0b0b0d"/><g transform="translate(-2.5 2.9) scale(.909)"><path d="M30 52V12l16 22 16-22v40" fill="none" stroke="#59968F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 52V12l16 22 16-22v40" fill="none" stroke="#eaeaea" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
