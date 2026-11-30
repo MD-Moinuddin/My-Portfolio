@@ -23,7 +23,13 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <Hero name={site.name} role="Software Engineer" description={site.tagline} availability={site.availability} />
+      <Hero
+        name={site.name}
+        role="Software Engineer"
+        description={site.tagline}
+        availability={site.availability}
+        availabilityShort={site.availabilityShort}
+      />
       <About />
       <Now />
       <Experience entries={experience} />

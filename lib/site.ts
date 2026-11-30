@@ -6,6 +6,8 @@ export const site = {
   tagline:
     'Software engineer with 4+ years of hands-on industry experience and an M.Sc. in International Software System Science from Otto-Friedrich-Universität Bamberg.',
   availability: 'Open to Software Engineering & Web Development opportunities',
+  /** Short form for the phone hero, where space is tight. */
+  availabilityShort: 'Open to work',
   url: 'https://md-moinuddin-portfolio.vercel.app',
   email: 'moinuddinmd067@gmail.com',
   location: { locality: 'Bamberg', country: 'DE' },

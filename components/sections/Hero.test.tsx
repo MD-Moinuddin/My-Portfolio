@@ -36,4 +36,31 @@ describe('Hero', () => {
     render(<Hero name="Jane Doe" role="Test Engineer" description="A description." />);
     expect(screen.queryByText(/Open to/)).not.toBeInTheDocument();
   });
+
+  it('shows the short availability wording for phones next to the full wording for larger screens', () => {
+    render(
+      <Hero
+        name="Jane Doe"
+        role="Test Engineer"
+        description="A description."
+        availability="Open to new roles in software"
+        availabilityShort="Open to work"
+      />,
+    );
+    expect(screen.getByText('Open to work')).toHaveClass('md:hidden');
+    expect(screen.getByText('Open to new roles in software')).toHaveClass('hidden', 'md:inline');
+  });
+
+  it('shows the at-a-glance stat tiles used by the phone layout', () => {
+    render(<Hero name="Jane Doe" role="Test Engineer" description="A description." />);
+    for (const stat of about.heroStats) {
+      expect(screen.getByText(stat.value)).toBeInTheDocument();
+      expect(screen.getByText(stat.label)).toBeInTheDocument();
+    }
+  });
+
+  it('has exactly one main heading, shared by the phone and desktop layouts', () => {
+    render(<Hero name="Jane Doe" role="Test Engineer" description="A description." />);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  });
 });

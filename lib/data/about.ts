@@ -3,6 +3,11 @@ export interface AboutFact {
   value: string;
 }
 
+export interface HeroStat {
+  value: string;
+  label: string;
+}
+
 export const about = {
   photo: '/images/about/moinuddin.jpg',
   photoAlt: 'Portrait of Md Moinuddin',
@@ -16,4 +21,9 @@ export const about = {
     { label: 'Work authorization', value: 'Legally authorized to work in Germany · Open to freelance work' },
     { label: 'Availability', value: 'Usually 2 weeks notice · Can join immediately' },
   ] satisfies AboutFact[],
+  /** Two at-a-glance tiles shown in the phone version of the hero. */
+  heroStats: [
+    { value: '4+', label: 'years of industry experience' },
+    { value: 'M.Sc.', label: 'Software System Science, Bamberg' },
+  ] satisfies HeroStat[],
 };
