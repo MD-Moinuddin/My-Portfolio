@@ -3,9 +3,9 @@ import Link from 'next/link';
 import type { Project } from '@/lib/data/projects';
 
 const outlineButton =
-  'rounded-full border border-ink/30 px-5 py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5';
+  'rounded-full border border-ink/30 px-5 py-3 md:py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5';
 const filledButton =
-  'rounded-full border border-ink bg-ink px-5 py-2 font-semibold text-paper dark:border-snow dark:bg-snow dark:text-canvas';
+  'rounded-full border border-ink bg-ink px-5 py-3 md:py-2 font-semibold text-paper dark:border-snow dark:bg-snow dark:text-canvas';
 
 export function ProjectCard({ project }: { project: Project }) {
   return (

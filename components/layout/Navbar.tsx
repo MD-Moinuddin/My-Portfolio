@@ -110,7 +110,7 @@ export function Navbar() {
       {/* Mobile and tablet: a slim top bar, then the main sections in a floating bottom dock. */}
       <header className="sticky top-0 z-40 border-b border-ink/10 bg-paper/80 backdrop-blur dark:border-snow/10 dark:bg-canvas/80 lg:hidden">
         <div className="flex items-center justify-between px-4 py-2.5">
-          <Link href="/" aria-label="Md Moinuddin, home" className="text-ink dark:text-snow">
+          <Link href="/" aria-label="Md Moinuddin, home" className="-my-2 py-2 text-ink dark:text-snow">
             <Logo />
           </Link>
           <ThemeToggle />

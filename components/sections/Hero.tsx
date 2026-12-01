@@ -4,7 +4,7 @@ import { about } from '@/lib/data/about';
 import { site } from '@/lib/site';
 
 const iconLinkClass =
-  'inline-flex h-10 w-10 items-center justify-center rounded-full border border-ink/30 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/60 hover:bg-ink/5 dark:border-snow/30 dark:hover:border-snow/60 dark:hover:bg-snow/5';
+  'inline-flex h-11 w-11 items-center justify-center rounded-full border border-ink/30 md:h-10 md:w-10 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/60 hover:bg-ink/5 dark:border-snow/30 dark:hover:border-snow/60 dark:hover:bg-snow/5';
 
 function LinkedInIcon() {
   return (
@@ -38,7 +38,7 @@ const TILE = 'max-md:rounded-3xl max-md:border max-md:border-ink/10 max-md:bg-wh
 
 export function Hero({ name, role, description, availability, availabilityShort }: HeroProps) {
   return (
-    <section id="about" className="mx-auto max-w-4xl px-4 pb-10 pt-5 md:px-6 md:pb-16 md:pt-20">
+    <section id="about" className="mx-auto max-w-4xl px-4 pb-6 pt-5 md:px-6 md:pb-16 md:pt-20">
       <RevealOnScroll>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-[1fr_auto] md:grid-rows-[1fr_auto_auto_auto_auto_1fr] md:gap-x-12 md:gap-y-0">
           {/* Identity tile: portrait, then the role, name and availability. */}
@@ -109,7 +109,7 @@ export function Hero({ name, role, description, availability, availabilityShort 
           >
             <a
               href="#projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
+              className="group inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 font-semibold md:py-2.5 text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
             >
               View projects
               <span aria-hidden="true" className="transition-transform duration-200 group-hover:translate-x-1">

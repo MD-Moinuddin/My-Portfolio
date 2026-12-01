@@ -76,7 +76,7 @@ export function Experience({ entries }: ExperienceProps) {
     'absolute -left-[1.95rem] top-6 h-3 w-3 rounded-full border-2 border-accent-text bg-paper dark:border-accent dark:bg-canvas';
 
   return (
-    <section id="experience" className="mx-auto max-w-4xl px-6 py-8">
+    <section id="experience" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Experience</h2>
       <ol className="relative mt-8 space-y-5 pl-8 before:absolute before:bottom-2 before:left-[0.4rem] before:top-2 before:w-0.5 before:rounded-full before:bg-ink/10 dark:before:bg-snow/10">
         {recent.map((entry) => (

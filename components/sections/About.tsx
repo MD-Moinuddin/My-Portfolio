@@ -5,6 +5,9 @@ import { about } from '@/lib/data/about';
 const tileClass =
   'rounded-3xl border border-ink/10 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5';
 
+const FACT_ROW =
+  'py-3.5 max-md:border-b max-md:border-ink/10 max-md:last:border-b-0 dark:max-md:border-snow/10 md:rounded-3xl md:border md:border-ink/10 md:bg-white md:p-4 md:transition-all md:duration-200 md:hover:-translate-y-0.5 md:hover:border-accent-text md:hover:shadow-lg md:hover:shadow-ink/5 md:dark:border-snow/10 md:dark:bg-white/[0.03] md:dark:hover:border-accent md:dark:hover:shadow-snow/5';
+
 function Icon({ children }: { children: ReactNode }) {
   return (
     <svg
@@ -53,24 +56,24 @@ export function About() {
   const [lead, ...rest] = about.bio;
 
   return (
-    <section id="about-me" className="mx-auto max-w-4xl px-6 py-8">
+    <section id="about-me" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">About</h2>
       <RevealOnScroll>
-        <div className="mt-8 grid gap-4">
-          <div className={`${tileClass} p-6 md:p-8`}>
+        <div className="mt-6 grid gap-3 md:mt-8 md:gap-4">
+          <div className={`${tileClass} p-5 md:p-8`}>
             <div className="max-w-3xl">
-              <p className="text-lg font-medium leading-relaxed">{lead}</p>
+              <p className="text-base font-medium leading-relaxed md:text-lg">{lead}</p>
               {rest.map((paragraph) => (
-                <p key={paragraph} className="mt-4 leading-relaxed opacity-80">
+                <p key={paragraph} className="mt-3 text-[0.95rem] leading-relaxed opacity-80 md:mt-4 md:text-base">
                   {paragraph}
                 </p>
               ))}
             </div>
           </div>
 
-          <dl className="grid gap-4 sm:grid-cols-2">
+          <dl className="max-md:rounded-3xl max-md:border max-md:border-ink/10 max-md:bg-white max-md:px-4 dark:max-md:border-snow/10 dark:max-md:bg-white/[0.03] md:grid md:grid-cols-2 md:gap-4">
             {about.facts.map((fact) => (
-              <div key={fact.label} className={`${tileClass} flex items-start gap-3 p-4`}>
+              <div key={fact.label} className={`${FACT_ROW} flex items-start gap-3`}>
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-text/10 text-accent-text dark:bg-accent/15 dark:text-accent">
                   {FACT_ICONS[fact.label]}
                 </span>

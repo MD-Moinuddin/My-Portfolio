@@ -97,7 +97,7 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="mx-auto max-w-4xl px-6 py-16">
+    <section id="contact" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-16">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Contact</h2>
       <p className="mt-3 bg-gradient-to-r from-ink to-accent-text bg-clip-text text-3xl font-bold leading-tight tracking-tight text-transparent sm:text-5xl dark:from-snow dark:to-accent">
         Let&apos;s work together
@@ -118,7 +118,7 @@ export function Contact() {
       <div className="mt-8 grid gap-5 md:grid-cols-[5fr_7fr]">
         <div className="flex flex-col gap-3 rounded-2xl border border-ink/10 bg-white p-5 dark:border-snow/10 dark:bg-white/[0.03]">
           <div className={`${itemClass} relative`}>
-            <a href={`mailto:${site.email}`} className="flex min-w-0 flex-1 items-center gap-3">
+            <a href={`mailto:${site.email}`} className="flex min-h-11 min-w-0 flex-1 items-center gap-3">
               <span className={iconClass}>
                 <EmailIcon />
               </span>
@@ -130,7 +130,7 @@ export function Contact() {
             <button
               type="button"
               onClick={copyEmail}
-              className="absolute right-3 top-1.5 rounded-full border border-ink/20 px-2.5 py-1 text-xs transition-colors hover:bg-ink/5 dark:border-snow/20 dark:hover:bg-snow/5"
+              className="absolute right-3 top-1.5 rounded-full border border-ink/20 px-2.5 py-1 text-xs transition-colors before:absolute before:-inset-x-1.5 before:-inset-y-2.5 before:content-[''] hover:bg-ink/5 dark:border-snow/20 dark:hover:bg-snow/5"
             >
               {copied ? 'Copied!' : 'Copy'}
             </button>

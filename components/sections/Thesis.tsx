@@ -9,7 +9,7 @@ const HIGHLIGHTS = [
 
 export function Thesis() {
   return (
-    <section id="thesis" className="mx-auto max-w-4xl px-6 py-16">
+    <section id="thesis" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-16">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Master thesis</h2>
       <RevealOnScroll>
         <div className="group relative mt-6 rounded-2xl border border-ink/10 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 sm:p-6 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5">
@@ -34,7 +34,7 @@ export function Thesis() {
           <div className="relative mt-6 flex flex-wrap gap-3 text-sm">
             <Link
               href="/thesis"
-              className="rounded-full border border-ink bg-ink px-5 py-2 font-semibold text-paper dark:border-snow dark:bg-snow dark:text-canvas"
+              className="rounded-full border border-ink bg-ink px-5 py-3 md:py-2 font-semibold text-paper dark:border-snow dark:bg-snow dark:text-canvas"
             >
               Read the full thesis
             </Link>
@@ -42,7 +42,7 @@ export function Thesis() {
               href="https://github.com/MD-Moinuddin/Masters-Thesis"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-ink/30 px-5 py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5"
+              className="rounded-full border border-ink/30 px-5 py-3 md:py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5"
             >
               View code
             </a>
