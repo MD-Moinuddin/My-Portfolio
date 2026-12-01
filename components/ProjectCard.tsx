@@ -9,24 +9,25 @@ const filledButton =
 
 export function ProjectCard({ project }: { project: Project }) {
   return (
-    <article className="group relative flex h-full flex-col gap-4 overflow-hidden rounded-2xl p-4 sm:flex-row sm:gap-5 sm:p-5 border border-ink/10 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5">
-      <div className="relative aspect-video w-full shrink-0 self-start overflow-hidden rounded-xl bg-ink/5 sm:w-48 dark:bg-snow/5">
+    <article className="group relative grid h-full grid-cols-[7rem_1fr] items-center gap-x-4 gap-y-3 overflow-hidden rounded-2xl p-4 sm:flex sm:flex-row sm:items-stretch sm:gap-5 sm:p-5 border border-ink/10 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5">
+      <div className="relative aspect-video w-full shrink-0 self-start overflow-hidden rounded-xl bg-ink/5 sm:w-48 dark:bg-snow/5 max-sm:self-center">
         <Image
           src={project.coverImage}
           alt=""
           fill
-          sizes="(max-width: 640px) 100vw, 192px"
+          sizes="(max-width: 640px) 112px, 192px"
           className="object-contain"
         />
       </div>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <h3 className="text-lg font-semibold">
+      {/* On phones this wrapper disappears, so the title sits beside the thumbnail and the rest spans the card. */}
+      <div className="contents sm:flex sm:min-w-0 sm:flex-1 sm:flex-col">
+        <h3 className="text-lg font-semibold leading-snug">
           <Link href={`/projects/${project.slug}`} className="after:absolute after:inset-0 group-hover:underline">
             {project.name}
           </Link>
         </h3>
-        <p className="mt-2 text-sm leading-relaxed opacity-75">{project.summary}</p>
-        <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Tech stack">
+        <p className="col-span-2 text-sm leading-relaxed opacity-75 sm:col-span-1 sm:mt-2">{project.summary}</p>
+        <ul className="col-span-2 flex flex-wrap gap-1.5 sm:col-span-1 sm:mt-3" aria-label="Tech stack">
           {project.stack.map((tech) => (
             <li
               key={tech}
@@ -37,7 +38,7 @@ export function ProjectCard({ project }: { project: Project }) {
           ))}
         </ul>
         {(project.githubUrl || project.liveUrl) && (
-          <div className="relative mt-auto flex flex-wrap gap-3 pt-4 text-sm">
+          <div className="relative col-span-2 flex flex-wrap gap-3 text-sm sm:col-span-1 sm:mt-auto sm:pt-4">
             {project.githubUrl && (
               <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={outlineButton}>
                 View code

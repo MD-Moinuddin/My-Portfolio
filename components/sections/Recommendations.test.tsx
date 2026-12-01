@@ -112,4 +112,39 @@ describe('Recommendations', () => {
     expect(link).toHaveAttribute('href', 'https://www.linkedin.com/in/md-moinuddin-192057148/details/recommendations/');
     expect(link).toHaveAttribute('target', '_blank');
   });
+
+  describe('Read more on phones', () => {
+    const longItem = { ...make('Dana Dunn'), quote: ['A very long paragraph of praise. '.repeat(12).trim()] };
+    const withLong = [longItem, make('Eli Eaton')];
+
+    it('offers Read more for a long quote, and expands and collapses it', () => {
+      render(<Recommendations items={withLong} />);
+      const quote = within(activePanel()).getByText(/A very long paragraph/).closest('blockquote')!;
+      expect(quote.className).toContain('max-sm:max-h-40');
+
+      const button = within(activePanel()).getByRole('button', { name: 'Read more' });
+      expect(button).toHaveAttribute('aria-expanded', 'false');
+      fireEvent.click(button);
+      expect(within(activePanel()).getByRole('button', { name: 'Show less' })).toHaveAttribute('aria-expanded', 'true');
+      expect(quote.className).not.toContain('max-sm:max-h-40');
+
+      fireEvent.click(within(activePanel()).getByRole('button', { name: 'Show less' }));
+      expect(quote.className).toContain('max-sm:max-h-40');
+    });
+
+    it('does not offer Read more for a short quote', () => {
+      render(<Recommendations items={items} />);
+      expect(within(activePanel()).queryByRole('button', { name: 'Read more' })).toBeNull();
+    });
+
+    it('stops autoplaying once a quote is expanded, and collapses it when another person is picked', () => {
+      render(<Recommendations items={withLong} />);
+      fireEvent.click(within(activePanel()).getByRole('button', { name: 'Read more' }));
+      expect(screen.queryByTestId('autoplay-progress')).not.toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('button', { name: 'Next recommendation' }));
+      fireEvent.click(screen.getByRole('button', { name: 'Previous recommendation' }));
+      expect(within(activePanel()).getByRole('button', { name: 'Read more' })).toBeInTheDocument();
+    });
+  });
 });

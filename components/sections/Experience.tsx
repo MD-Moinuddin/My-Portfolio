@@ -1,14 +1,14 @@
-import { Emphasis } from '@/components/Emphasis';
 import { RevealOnScroll } from '@/components/RevealOnScroll';
 import { formatDuration, formatRange, type ExperienceEntry } from '@/lib/data/experience';
 import { initialsFor } from '@/lib/initials';
+import { ExperienceHighlights } from './ExperienceHighlights';
 
 interface ExperienceProps {
   entries: ExperienceEntry[];
 }
 
 const cardClass =
-  'rounded-2xl border border-ink/10 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5';
+  'rounded-2xl border border-ink/10 bg-white p-4 transition-all sm:p-5 duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5';
 
 function RoleCard({ entry }: { entry: ExperienceEntry }) {
   const isCurrent = !entry.endDate;
@@ -50,13 +50,7 @@ function RoleCard({ entry }: { entry: ExperienceEntry }) {
             ))}
           </ul>
         )}
-        <ul className="mt-3 max-w-3xl list-disc list-outside space-y-1.5 pl-4 text-sm opacity-85 marker:text-accent-text dark:marker:text-accent">
-          {entry.highlights.map((highlight) => (
-            <li key={highlight}>
-              <Emphasis text={highlight} />
-            </li>
-          ))}
-        </ul>
+        <ExperienceHighlights items={entry.highlights} />
       </div>
     </article>
   );
@@ -73,12 +67,12 @@ export function Experience({ entries }: ExperienceProps) {
   const recent = entries.filter((entry) => !entry.earlier);
   const earlier = entries.filter((entry) => entry.earlier);
   const nodeClass =
-    'absolute -left-[1.95rem] top-6 h-3 w-3 rounded-full border-2 border-accent-text bg-paper dark:border-accent dark:bg-canvas';
+    'absolute -left-[1.95rem] top-6 hidden h-3 w-3 rounded-full border-2 border-accent-text bg-paper dark:border-accent dark:bg-canvas sm:block';
 
   return (
     <section id="experience" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Experience</h2>
-      <ol className="relative mt-8 space-y-5 pl-8 before:absolute before:bottom-2 before:left-[0.4rem] before:top-2 before:w-0.5 before:rounded-full before:bg-ink/10 dark:before:bg-snow/10">
+      <ol className="relative mt-6 space-y-4 sm:mt-8 sm:space-y-5 sm:pl-8 sm:before:absolute sm:before:bottom-2 sm:before:left-[0.4rem] sm:before:top-2 sm:before:w-0.5 sm:before:rounded-full sm:before:bg-ink/10 dark:sm:before:bg-snow/10">
         {recent.map((entry) => (
           <li key={`${entry.company}-${entry.startDate}`} className="relative">
             <span
