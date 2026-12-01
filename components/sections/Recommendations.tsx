@@ -21,6 +21,12 @@ function initials(name: string) {
     .toUpperCase();
 }
 
+// Long quotes are cut short on phones, with a Read more button.
+const LONG_QUOTE_CHARS = 260;
+function isLong(item: Recommendation) {
+  return item.quote.join(' ').length > LONG_QUOTE_CHARS;
+}
+
 function Avatar({ name, className }: { name: string; className: string }) {
   return (
     <span
@@ -38,6 +44,8 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
   // reduced motion the progress bar is hidden, so its animation never ends and nothing advances.
   const [autoplay, setAutoplay] = useState(items.length > 1);
   const [hovered, setHovered] = useState(false);
+  // Which quote (by index) the visitor has expanded on a phone; changing person collapses it again.
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [inView, setInView] = useState(true);
   const sectionRef = useRef<HTMLElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -68,6 +76,7 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
   function select(index: number, focus = false) {
     const next = (index + items.length) % items.length;
     setAutoplay(false);
+    setExpandedIndex(null);
     setActive(next);
     if (focus) tabRefs.current[next]?.focus();
   }
@@ -124,12 +133,32 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
                   <span className="self-start rounded-full bg-accent-text/10 px-3 py-1 text-xs font-semibold text-accent-text dark:bg-accent/15 dark:text-accent">
                     {item.relationship} · {item.date}
                   </span>
-                  <blockquote className="mt-4 max-w-3xl space-y-3 text-base leading-relaxed sm:text-lg">
+                  <blockquote
+                    className={`mt-4 max-w-3xl space-y-3 text-base leading-relaxed sm:text-lg ${
+                      isLong(item) && expandedIndex !== index
+                        ? 'max-sm:max-h-40 max-sm:overflow-hidden max-sm:[mask-image:linear-gradient(to_bottom,black_65%,transparent)]'
+                        : ''
+                    }`}
+                  >
                     {item.quote.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
                   </blockquote>
-                  <figcaption className="mt-auto flex items-center gap-3.5 pt-6">
+                  {isLong(item) && (
+                    <button
+                      type="button"
+                      aria-expanded={expandedIndex === index}
+                      aria-controls={`recommendation-panel-${index}`}
+                      onClick={() => {
+                        setAutoplay(false);
+                        setExpandedIndex(expandedIndex === index ? null : index);
+                      }}
+                      className="-mb-1 mt-1 inline-flex min-h-11 items-center self-start text-sm font-semibold text-accent-text sm:hidden dark:text-accent"
+                    >
+                      {expandedIndex === index ? 'Show less' : 'Read more'}
+                    </button>
+                  )}
+                  <figcaption className="mt-auto flex items-center gap-3.5 pt-4 sm:pt-6">
                     <Avatar name={item.name} className="h-12 w-12 text-base" />
                     <span>
                       <span className="block font-semibold">{item.name}</span>
