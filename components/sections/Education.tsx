@@ -9,7 +9,7 @@ interface EducationProps {
 
 export function Education({ entries }: EducationProps) {
   return (
-    <section id="education" className="mx-auto max-w-4xl px-6 py-8">
+    <section id="education" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Education</h2>
       <div className="mt-8 grid gap-4 md:grid-cols-2">
         {entries.map((entry) => (
@@ -70,7 +70,7 @@ export function Education({ entries }: EducationProps) {
               {entry.link && (
                 <Link
                   href={entry.link.href}
-                  className="mt-auto inline-block pt-4 text-sm font-semibold text-accent-text hover:underline dark:text-accent"
+                  className="mt-auto inline-block py-3 text-sm font-semibold text-accent-text hover:underline dark:text-accent"
                 >
                   {entry.link.label} <span aria-hidden="true">→</span>
                 </Link>

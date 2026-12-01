@@ -88,7 +88,7 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
   const paused = hovered || !inView;
 
   return (
-    <section ref={sectionRef} id="recommendations" className="mx-auto max-w-4xl px-6 py-16">
+    <section ref={sectionRef} id="recommendations" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-16">
       <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Recommendations</h2>
 
       <div
@@ -161,7 +161,7 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
             type="button"
             onClick={() => select(active - 1)}
             aria-label="Previous recommendation"
-            className="h-10 w-10 shrink-0 rounded-full border border-ink/15 transition-colors hover:border-accent-text dark:border-snow/15 dark:hover:border-accent"
+            className="h-11 w-11 shrink-0 rounded-full border border-ink/15 md:h-10 md:w-10 transition-colors hover:border-accent-text dark:border-snow/15 dark:hover:border-accent"
           >
             <span aria-hidden="true">←</span>
           </button>
@@ -206,7 +206,7 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
             type="button"
             onClick={() => select(active + 1)}
             aria-label="Next recommendation"
-            className="h-10 w-10 shrink-0 rounded-full border border-ink/15 transition-colors hover:border-accent-text dark:border-snow/15 dark:hover:border-accent"
+            className="h-11 w-11 shrink-0 rounded-full border border-ink/15 md:h-10 md:w-10 transition-colors hover:border-accent-text dark:border-snow/15 dark:hover:border-accent"
           >
             <span aria-hidden="true">→</span>
           </button>
@@ -220,7 +220,7 @@ export function Recommendations({ items, autoplayMs = 7000 }: RecommendationsPro
         href={`${site.social.linkedin}details/recommendations/`}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-6 inline-block text-sm underline"
+        className="mt-3 inline-block py-3 text-sm underline"
       >
         See the recommendations on LinkedIn
       </a>

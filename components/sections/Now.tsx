@@ -40,7 +40,7 @@ const ICONS: Record<NowIcon, ReactNode> = {
 
 export function Now() {
   return (
-    <section id="now" className="mx-auto max-w-4xl px-6 py-8">
+    <section id="now" className="mx-auto max-w-4xl px-4 py-6 md:px-6 md:py-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4">
         <h2 className="text-sm font-semibold uppercase tracking-[0.2em] opacity-60">Now</h2>
         <p className="text-xs opacity-60">Updated {formatUpdated(now.updated)}</p>
@@ -53,18 +53,20 @@ export function Now() {
         className="mt-4 h-1 w-16 rounded-full bg-gradient-to-r from-accent-text to-accent dark:from-accent dark:to-accent-text"
       />
       <RevealOnScroll>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-5 grid gap-3 md:mt-6 md:grid-cols-3 md:gap-4">
           {now.items.map((item) => (
             <li
               key={item.label}
-              className="rounded-2xl border border-ink/10 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5"
+              className="flex items-start gap-4 rounded-2xl border border-ink/10 bg-white p-4 transition-all md:block md:p-5 duration-200 hover:-translate-y-0.5 hover:border-accent-text hover:shadow-lg hover:shadow-ink/5 dark:border-snow/10 dark:bg-white/[0.03] dark:hover:border-accent dark:hover:shadow-snow/5"
             >
-              <span className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-accent-text/10 text-accent-text dark:bg-accent/15 dark:text-accent">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl md:mb-3 bg-accent-text/10 text-accent-text dark:bg-accent/15 dark:text-accent">
                 {ICONS[item.icon]}
               </span>
-              <p className="text-xs font-bold uppercase tracking-wider text-accent-text dark:text-accent">{item.label}</p>
-              <h3 className="mt-0.5 text-lg font-semibold leading-snug">{item.title}</h3>
-              <p className="mt-1.5 text-sm leading-relaxed opacity-75">{item.text}</p>
+              <div className="min-w-0">
+                <p className="text-xs font-bold uppercase tracking-wider text-accent-text dark:text-accent">{item.label}</p>
+                <h3 className="mt-0.5 text-lg font-semibold leading-snug">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed opacity-75">{item.text}</p>
+              </div>
             </li>
           ))}
         </ul>

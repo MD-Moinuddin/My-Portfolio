@@ -121,7 +121,7 @@ export default function ThesisPage() {
           href="/thesis.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full bg-ink px-5 py-2 font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
+          className="rounded-full bg-ink px-5 py-3 md:py-2 font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
         >
           Read the thesis (PDF)
           {NEW_TAB}
@@ -130,7 +130,7 @@ export default function ThesisPage() {
           href={CODE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="rounded-full border border-ink/30 px-5 py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5"
+          className="rounded-full border border-ink/30 px-5 py-3 md:py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5"
         >
           View code
           {NEW_TAB}
@@ -396,13 +396,13 @@ export default function ThesisPage() {
         <div className="mt-5 flex flex-wrap justify-center gap-4 text-sm">
           <Link
             href="/#contact"
-            className="rounded-full bg-ink px-5 py-2 font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
+            className="rounded-full bg-ink px-5 py-3 md:py-2 font-semibold text-paper transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-ink/10 dark:bg-snow dark:text-canvas dark:hover:shadow-snow/10"
           >
             Get in touch
           </Link>
           <Link
             href="/projects"
-            className="rounded-full border border-ink/30 px-5 py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5"
+            className="rounded-full border border-ink/30 px-5 py-3 md:py-2 transition-colors hover:bg-ink/5 dark:border-snow/30 dark:hover:bg-snow/5"
           >
             See my projects
           </Link>
