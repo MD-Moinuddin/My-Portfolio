@@ -42,13 +42,14 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    slug: 'life-tracker',
-    name: 'Life Tracker',
+    slug: 'hour-wise',
+    name: 'Hour Wise',
     title: 'Work and Earnings Tracker for Part-Time Jobs',
     summary:
       "Full-stack tracker for part-time and mini-job workers: shifts, paid vacation, and earnings, with a warning before Germany's mini-job limit.",
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Docker'],
-    coverImage: '/images/projects/life-tracker.png',
+    coverImage: '/images/projects/hour-wise-logo.png',
+    coverAlt: 'The Hour Wise logo: a green app icon with a progress ring beside the name',
     liveUrl: 'https://lifetracker-md.vercel.app/',
     liveLabel: 'Try the demo',
     githubUrl: 'https://github.com/MD-Moinuddin/life-tracker',
@@ -60,7 +61,7 @@ export const projects: Project[] = [
     ],
     caseStudy: {
       problem:
-        "Students and part-time workers in Germany often juggle several jobs, and mini-jobs come with a legal monthly earnings limit. Spreadsheets don't warn you about it and generic shift apps don't know about it. Life Tracker keeps jobs, shifts, and paid leave in one place and shows earned versus planned income, so you can see the limit coming.",
+        "Students and part-time workers in Germany often juggle several jobs, and mini-jobs come with a legal monthly earnings limit. Spreadsheets don't warn you about it and generic shift apps don't know about it. Hour Wise keeps jobs, shifts, and paid leave in one place and shows earned versus planned income, so you can see the limit coming.",
       contribution: [
         {
           label: 'Architecture',
