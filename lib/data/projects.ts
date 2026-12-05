@@ -50,7 +50,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Docker'],
     coverImage: '/images/projects/hour-wise-logo.png',
     coverAlt: 'The Hour Wise logo: a green app icon with a progress ring beside the name',
-    liveUrl: 'https://lifetracker-md.vercel.app/',
+    liveUrl: 'https://hour-wise.vercel.app/',
     liveLabel: 'Try the demo',
     githubUrl: 'https://github.com/MD-Moinuddin/life-tracker',
     facts: ['Solo project', 'Sep to Nov 2026', 'Full-stack web app'],

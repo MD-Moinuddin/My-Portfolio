@@ -20,7 +20,7 @@ export const experience: ExperienceEntry[] = [
     startDate: '2026-09',
     tech: ['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Prisma', 'Docker'],
     highlights: [
-      'Built and shipped Hour Wise solo: a full-stack work and earnings tracker for part-time and mini-job workers (React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Docker), live at lifetracker-md.vercel.app with a no-signup demo.',
+      'Built and shipped Hour Wise solo: a full-stack work and earnings tracker for part-time and mini-job workers (React, TypeScript, Node.js, Express, PostgreSQL, Prisma, Docker), live at hour-wise.vercel.app with a no-signup demo.',
       'Implemented secure authentication (in-memory access tokens, httpOnly refresh cookies, bcrypt, rate limiting, emailed single-use password reset) and fixed a production session failure caused by third-party-cookie blocking by proxying the API through a Vercel rewrite.',
       'Set up CI/CD with GitHub Actions (**8** parallel lint, typecheck, test, and build jobs) and automated unit, integration, and accessibility tests toward WCAG 2.1 AA, with deployments on Vercel, Render, and Neon.',
     ],
