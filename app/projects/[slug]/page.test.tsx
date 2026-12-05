@@ -85,7 +85,7 @@ describe('ProjectPage', () => {
   });
 
   it('uses a custom live-site label, facts, stats, and bold contribution labels when a project has them', async () => {
-    render(await ProjectPage({ params: Promise.resolve({ slug: 'life-tracker' }) }));
+    render(await ProjectPage({ params: Promise.resolve({ slug: 'hour-wise' }) }));
     expect(screen.getAllByRole('link', { name: /Try the demo/ })).toHaveLength(2);
     expect(screen.queryByRole('link', { name: /View live/ })).toBeNull();
     expect(within(screen.getByRole('list', { name: 'Project facts' })).getByText('Solo project')).toBeInTheDocument();

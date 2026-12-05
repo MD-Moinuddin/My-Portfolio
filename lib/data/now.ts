@@ -14,7 +14,7 @@ export const now = {
   items: [
     {
       label: 'Building',
-      title: 'Life Tracker',
+      title: 'Hour Wise',
       text: 'Keeping the work and earnings tracker polished, with fitness, nutrition, and finance modules planned next.',
       icon: 'building',
     },
