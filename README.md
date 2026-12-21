@@ -69,7 +69,7 @@ updating the site is mostly a data edit:
   share-preview image, and its sitemap entry. The first four projects appear on the homepage.
 - **Experience:** `lib/data/experience.ts`. Each role can list `tech` (shown as tags), set `earlier: true`
   to tuck it under "Earlier experience", and wrap a number in `**double asterisks**` to highlight it.
-- **Education:** `lib/data/education.ts`. Add `subjects: ['…']` to a degree to list its subjects on the card.
+- **Education:** `lib/data/education.ts`. Add or edit `coursework` (grouped courses) to change the collapsible Coursework list on the card.
 - **Skills:** `lib/data/skills.ts`. Every skill is shown equally, grouped into cards. A new skill needs an
   icon: add its logo path to `lib/skill-icons.ts` (copy the path from simpleicons.org) or a line icon to
   `components/SkillIcon.tsx`. A test fails if a skill has no icon.

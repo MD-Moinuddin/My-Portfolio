@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { education, formatRange } from './education';
 
@@ -14,10 +16,23 @@ describe('education data', () => {
     });
   });
 
-  it('gives the Master\'s entry both a grade and a separate thesis grade', () => {
+  it('gives the Master\'s entry an overall grade and a separate thesis grade, each with its scale', () => {
     const masters = education.find((entry) => entry.degree.includes('Master of Science'));
-    expect(masters?.grade).toBeTruthy();
-    expect(masters?.thesisGrade).toBeTruthy();
+    const labels = masters?.stats?.map((stat) => stat.label) ?? [];
+    expect(labels.some((label) => /^Overall grade.*1\.0 is highest/.test(label))).toBe(true);
+    expect(labels.some((label) => /^Thesis grade.*1\.0 is highest/.test(label))).toBe(true);
+  });
+
+  it('has a real logo file behind every entry that names one', () => {
+    education.forEach((entry) => {
+      if (entry.logo) expect(existsSync(join(process.cwd(), 'public', entry.logo)), entry.logo).toBe(true);
+    });
+  });
+
+  it('gives every course group at least one course', () => {
+    education.forEach((entry) => {
+      entry.coursework?.groups.forEach((group) => expect(group.courses.length, group.label).toBeGreaterThan(0));
+    });
   });
 });
 
