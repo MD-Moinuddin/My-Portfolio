@@ -24,6 +24,6 @@ export const about = {
   /** Two at-a-glance tiles shown in the phone version of the hero. */
   heroStats: [
     { value: '4+', label: 'years of industry experience' },
-    { value: 'M.Sc.', label: 'Software System Science, Bamberg' },
+    { value: 'M.Sc.', label: 'Software Systems Science, Bamberg' },
   ] satisfies HeroStat[],
 };
